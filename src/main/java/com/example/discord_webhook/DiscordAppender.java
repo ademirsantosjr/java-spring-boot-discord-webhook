@@ -37,7 +37,7 @@ public class DiscordAppender extends AppenderBase<ILoggingEvent> {
                 lastSentCache.put(errorMessage, now);
             }
         } catch (Exception e) {
-            log.warn("Nao foi possivel notificar Discord: {}", e.getMessage());
+            log.warn("It was not possible to notify Discord: {}", e.getMessage());
         }
     }
 
@@ -47,8 +47,8 @@ public class DiscordAppender extends AppenderBase<ILoggingEvent> {
     }
 
     private void sendToDiscord(ILoggingEvent event) {
-        String clientName = System.getProperty("client.name", "Desconhecido");
-        String content = String.format("## 🚨 Erro no Servidor\n**Cliente:** `%s`\n**Mensagem:** %s",
+        String clientName = System.getProperty("client.name", "Unknown");
+        String content = String.format("## 🚨 Server Error\n**Client:** `%s`\n**Message:** %s",
                 clientName, event.getFormattedMessage());
 
         Map<String, Object> body = new HashMap<>();
