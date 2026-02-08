@@ -1,1 +1,3 @@
-spring.application.name=discord-webhook
+spring:
+  application:
+    name: "discord-webhook"
